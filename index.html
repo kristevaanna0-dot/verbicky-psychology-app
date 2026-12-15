@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>VERBICKY PSYCHOLOGY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5f0e6;font-family:Arial,sans-serif}
+:root{--gold:#c9a45c;--muted:#9c9588;--panel:#151515}
+header{padding:25px 20px;border-bottom:1px solid #332817}
+.brand{color:var(--gold);letter-spacing:3px;font-size:18px;font-weight:bold}
+.sub{color:var(--muted);font-size:11px;letter-spacing:3px;margin-top:7px}
+main{max-width:700px;margin:auto;padding:24px 18px}
+h1{font-size:25px;font-weight:500}
+.gold{color:var(--gold)}
+.panel{background:var(--panel);border:1px solid #382d1d;border-radius:15px;padding:20px;margin:16px 0}
+input{width:100%;padding:15px;margin:8px 0;background:#090909;color:white;border:1px solid #49402f;border-radius:9px;font-size:15px}
+button{width:100%;padding:15px;background:var(--gold);color:#111;border:0;border-radius:9px;font-weight:bold;font-size:15px;margin-top:10px}
+button.secondary{background:#26221b;color:var(--gold);border:1px solid #66502b}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+nav button{background:#171717;color:var(--gold);border:1px solid #493b25}
+.small{color:var(--muted);font-size:13px;line-height:1.6}
+.hidden{display:none}
+.item{padding:15px 0;border-bottom:1px solid #393124}
+footer{text-align:center;color:#6f685b;font-size:11px;padding:30px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">♛ VERBICKY</div>
+ <div class="sub">PSYCHOLOGY · PRIVATE OFFICE</div>
+</header>
+
+<main>
+<section id="login">
+ <div class="panel">
+  <div class="gold">PRIVATE ACCESS</div>
+  <h1>Личный кабинет</h1>
+  <p class="small">Добро пожаловать в пространство VERBICKY PSYCHOLOGY.</p>
+  <input id="email" type="email" placeholder="Электронная почта">
+  <input id="password" type="password" placeholder="Пароль">
+  <button onclick="login()">ВОЙТИ</button>
+  <p class="small">Демонстрационный интерфейс. Авторизация пока не подключена.</p>
+ </div>
+</section>
+
+<section id="dashboard" class="hidden">
+ <div class="gold">PRIVATE OFFICE</div>
+ <h1>Добро пожаловать</h1>
+ <p class="small">Панель управления специалиста</p>
+ <nav>
+  <button onclick="showPage('clients')">Клиенты</button>
+  <button onclick="showPage('answers')">Ответы</button>
+  <button onclick="showPage('archive')">Архив</button>
+  <button onclick="showPage('settings')">Настройки</button>
+ </nav>
+ <div id="page" class="panel">
+  <h2 class="gold">Главная</h2>
+  <p class="small">Здесь будут отображаться ваши рабочие разделы.</p>
+ </div>
+ <button class="secondary" onclick="logout()">ВЫЙТИ</button>
+</section>
+</main>
+
+<footer>VERBICKY PSYCHOLOGY · PRIVATE OFFICE</footer>
+
+<script>
+function login(){
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('dashboard').classList.remove('hidden');
+}
+function logout(){
+ document.getElementById('dashboard').classList.add('hidden');
+ document.getElementById('login').classList.remove('hidden');
+}
+function showPage(name){
+ const pages={
+ clients:['Клиенты','Здесь будет список клиентов и их карточки.'],
+ answers:['Ответы','Здесь будут подтверждённые ответы на анкеты.'],
+ archive:['Архив','Здесь будут архивные записи.'],
+ settings:['Настройки','Настройки приложения и профиля.']
+ };
+ const p=pages[name];
+ document.getElementById('page').innerHTML='<h2 class="gold">'+p[0]+'</h2><p class="small">'+p[1]+'</p>';
+}
+</script>
+</body>
+</html>
+ 
