@@ -1,0 +1,1 @@
+# verbicky-psychology-app
